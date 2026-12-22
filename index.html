@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Denedik</title>
+<meta name="description" content="Denedik. Merak ediyoruz, deniyoruz, üretiyoruz, paylaşıyoruz.">
+<meta property="og:title" content="Denedik">
+<meta property="og:description" content="Merak ediyoruz. Deniyoruz. Üretiyoruz. Paylaşıyoruz.">
+<meta property="og:image" content="https://denedik.co/assets/og.jpg">
+<meta property="og:url" content="https://denedik.co">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFD60A">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--y:#FFD60A;--k:#0b0b0b;--pad:clamp(24px,4.5vw,72px)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden;background:var(--y);overscroll-behavior:none}
+  body{font-family:"Söhne","Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--k);-webkit-font-smoothing:antialiased;
+       -webkit-user-select:none;user-select:none;touch-action:none;cursor:grab}
+  body.grabbing{cursor:grabbing}
+  canvas{position:fixed;inset:0;width:100vw;height:100dvh;display:block;z-index:1}
+  a{color:var(--k);text-decoration:none}
+
+  .solid{position:fixed;z-index:2}
+  .fade{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+  .fade.on{opacity:1;transform:none}
+
+  /* logo: büyük, sol üst */
+  .logo{left:var(--pad);top:var(--pad)}
+  .logo img{display:block;width:clamp(150px,19vw,300px);height:auto}
+
+  /* manifesto: sol alt */
+  .manifesto{left:var(--pad);bottom:calc(var(--pad) + clamp(64px,6vw,92px));font-weight:800;font-size:clamp(32px,5.2vw,88px);letter-spacing:-.045em}
+  .manifesto span{display:block;width:max-content;background:var(--k);color:var(--y);padding:.1em .2em .14em .16em;line-height:1;margin-bottom:.08em}
+
+  /* sosyal: manifestonun altında */
+  .social{left:var(--pad);bottom:var(--pad);display:flex;gap:clamp(18px,1.8vw,28px);font-size:0}
+  .social a{display:block;width:clamp(28px,2.4vw,38px);height:clamp(28px,2.4vw,38px);transition:transform .2s}
+  .social a:hover{transform:translateY(-3px) scale(1.08)}
+  .social svg{display:block;width:100%;height:100%;fill:var(--k)}
+  .social{align-items:center}
+  .social a.mail{width:auto;height:auto;margin-left:clamp(6px,1vw,16px);font-weight:600;font-size:clamp(15px,1.25vw,20px);border-bottom:2px solid var(--k);padding-bottom:1px}
+  .social a.mail:hover{transform:translateY(-2px)}
+
+  @media (max-width:640px){
+    :root{--pad:22px}
+    .logo img{width:150px}
+    .mail{font-size:14px}
+    .manifesto{font-size:10vw;bottom:calc(var(--pad) + 58px)}
+  }
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<a class="solid fade logo" href="/"><img src="assets/wordmark_siyah.png" alt="Denedik"></a>
+
+<div class="solid manifesto" id="manifesto">
+  <span class="fade">Merak ediyoruz.</span>
+  <span class="fade">Deniyoruz.</span>
+  <span class="fade">Üretiyoruz.</span>
+  <span class="fade">Paylaşıyoruz.</span>
+</div>
+
+<nav class="solid fade social">
+  <a href="https://www.youtube.com/@denedik" target="_blank" rel="noopener" aria-label="YouTube">
+    <svg viewBox="0 0 24 24"><path d="M23.5 6.5a3 3 0 0 0-2.1-2.1C19.5 3.9 12 3.9 12 3.9s-7.5 0-9.4.5A3 3 0 0 0 .5 6.5 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.5 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.5zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
+  </a>
+  <a href="https://www.instagram.com/denedikco" target="_blank" rel="noopener" aria-label="Instagram">
+    <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>
+  </a>
+  <a href="https://www.tiktok.com/@denedikco" target="_blank" rel="noopener" aria-label="TikTok">
+    <svg viewBox="0 0 24 24"><path d="M19.6 6.7a5 5 0 0 1-3.9-4.4V2h-3.5v13.7a2.9 2.9 0 1 1-2-2.8V9.4a6.4 6.4 0 1 0 5.5 6.3V8.8a8.4 8.4 0 0 0 4.9 1.6V6.9l-1-.2z"/></svg>
+  </a>
+  <a class="mail" href="mailto:denedikco@gmail.com">denedikco@gmail.com</a>
+</nav>
+
+<script src="assets/matter.min.js"></script>
+<script>
+(() => {
+  const {Engine, Bodies, Body, Composite, Mouse, MouseConstraint, Events, Query} = Matter;
+  const canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
+  const COLORS = ['siyah','kobalt','kirmizi','mor','yesil'];
+  const RATIO = 520 / 463, MAX = 60;
+  const imgs = {};
+  let W, H, DPR, scale, engine, walls = [], solids = [], ds = [], spawnL = 0;
+
+  // Fiziğe katılan sayfa öğeleri: logo, iletişim, her manifesto satırı, ikonlar
+  const solidEls = () => [
+    document.querySelector('.logo img'),
+    ...document.querySelectorAll('#manifesto > span'),
+    document.querySelector('.social'),
+  ];
+
+  const load = () => Promise.all(COLORS.map(c => new Promise(r => {
+    const i = new Image(); i.onload = r; i.onerror = r; i.src = `assets/d_${c}.webp`; imgs[c] = i;
+  })));
+
+  function size() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W * DPR; canvas.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    scale = Math.max(Math.min(W, H), Math.max(W, H) * 0.55);
+  }
+
+  function build() {
+    [...walls, ...solids].forEach(b => Composite.remove(engine.world, b));
+    const t = 400;
+    walls = [
+      Bodies.rectangle(W / 2, H + t / 2, W * 3, t, {isStatic: true}),
+      Bodies.rectangle(-t / 2, H / 2, t, H * 6, {isStatic: true}),
+      Bodies.rectangle(W + t / 2, H / 2, t, H * 6, {isStatic: true}),
+    ];
+    solids = solidEls().map(el => {
+      const r = el.getBoundingClientRect();
+      // metin satırlarında üst/alt boşlukları biraz kırp ki d'ler harflere otursun
+      return Bodies.rectangle(r.left + r.width / 2, r.top + r.height / 2, r.width, r.height,
+        {isStatic: true, friction: 0.5});
+    });
+    Composite.add(engine.world, [...walls, ...solids]);
+    const lr = document.querySelector('.logo img').getBoundingClientRect();
+    spawnL = lr.right + 16;
+    // logonun üstünde görünmez eğik bir rampa: üstüne düşen d sağa kayıp iner
+    const a = 0.5, L = (lr.right + 40) / Math.cos(a);
+    const ex = lr.right + 20, ey = lr.top - 6;
+    const ramp = Bodies.rectangle(ex - Math.cos(a) * L / 2, ey - Math.sin(a) * L / 2, L, 20, {isStatic: true, angle: a, friction: 0});
+    solids.push(ramp); Composite.add(engine.world, ramp);
+  }
+
+  function addD(x, y, color, w) {
+    w = w || scale * (0.12 + Math.random() * 0.1);
+    x = Math.max(spawnL + w / 2, Math.min(W - w / 2, x));   // logonun üstüne düşmesin
+    const h = w * RATIO;
+    const b = Bodies.rectangle(x, y, w * 0.92, h * 0.95, {
+      chamfer: {radius: w * 0.12}, restitution: 0.35, friction: 0.3, frictionAir: 0.008, density: 0.0015,
+      angle: (Math.random() - 0.5) * 0.9
+    });
+    b.dw = w; b.dh = h; b.color = color;
+    Body.setAngularVelocity(b, (Math.random() - 0.5) * 0.15);
+    Composite.add(engine.world, b);
+    ds.push(b);
+    if (ds.length > MAX) Composite.remove(engine.world, ds.shift());
+  }
+
+  function rain() {
+    const n = Math.round(Math.max(12, Math.min(24, (W * H) / 60000)));
+    addD(spawnL + (W - spawnL) * 0.45, -scale * 0.4, 'siyah', scale * 0.3);
+    for (let i = 0; i < n; i++) setTimeout(() => {
+      const c = i % 3 === 0 ? 'siyah' : COLORS[1 + Math.floor(Math.random() * 4)];
+      addD(spawnL + Math.random() * (W - spawnL), -scale * 0.3, c);
+    }, 400 + i * 140);
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (const b of ds) {
+      const im = imgs[b.color]; if (!im || !im.complete) continue;
+      ctx.save(); ctx.translate(b.position.x, b.position.y); ctx.rotate(b.angle);
+      ctx.drawImage(im, -b.dw / 2, -b.dh / 2, b.dw, b.dh); ctx.restore();
+    }
+  }
+
+  function init() {
+    size();
+    engine = Engine.create({gravity: {y: 1.1}});
+    build();
+
+    // sürükle-bırak
+    const mouse = Mouse.create(canvas);
+    mouse.pixelRatio = 1;
+    ['mousewheel','DOMMouseScroll','wheel'].forEach(ev => canvas.removeEventListener(ev, mouse.mousewheel));
+    const mc = MouseConstraint.create(engine, {mouse, constraint: {stiffness: 0.25, damping: 0.1, render: {visible: false}}});
+    Composite.add(engine.world, mc);
+    Events.on(mc, 'startdrag', () => document.body.classList.add('grabbing'));
+    Events.on(mc, 'enddrag', () => document.body.classList.remove('grabbing'));
+
+    // boşluğa dokununca yeni d
+    let down = null;
+    canvas.addEventListener('pointerdown', e => { down = {x: e.clientX, y: e.clientY, t: Date.now()}; });
+    canvas.addEventListener('pointerup', e => {
+      if (!down) return;
+      const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8;
+      if (!moved && !Query.point(ds, {x: e.clientX, y: e.clientY}).length && Date.now() - down.t < 350)
+        addD(e.clientX, -scale * 0.2, COLORS[Math.floor(Math.random() * 5)]);
+      down = null;
+    });
+
+    // fareyle itme
+    let last = null;
+    window.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      if (last && !mc.body) {
+        const vx = e.clientX - last.x, vy = e.clientY - last.y;
+        if (Math.abs(vx) + Math.abs(vy) > 6)
+          for (const b of Query.point(ds, {x: e.clientX, y: e.clientY}))
+            Body.applyForce(b, b.position, {x: vx * 0.00012 * b.mass, y: vy * 0.00012 * b.mass - 0.0004 * b.mass});
+      }
+      last = {x: e.clientX, y: e.clientY};
+    });
+
+    window.addEventListener('resize', () => { size(); build(); });
+
+    if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission !== 'function') {
+      window.addEventListener('deviceorientation', e => {
+        if (e.gamma == null) return;
+        engine.gravity.x = Math.max(-1, Math.min(1, e.gamma / 45));
+        engine.gravity.y = Math.max(0.3, Math.min(1.3, (e.beta || 45) / 45));
+      });
+    }
+
+    let prev = performance.now();
+    (function loop(now) {
+      Engine.update(engine, Math.min(32, now - prev)); prev = now;
+      for (const b of ds) if (b.position.y > H + 300 || b.position.x < -300 || b.position.x > W + 300) {
+        Body.setPosition(b, {x: W / 2, y: -200}); Body.setVelocity(b, {x: 0, y: 0});
+      }
+      draw();
+      requestAnimationFrame(loop);
+    })(prev);
+
+    // önce sayfa öğeleri belirir, sonra d'ler yağar
+    document.querySelectorAll('.fade').forEach((el, i) => setTimeout(() => el.classList.add('on'), 150 + i * 180));
+    setTimeout(build, 150 + 7 * 180 + 850);   // animasyon bitince gerçek konumlarla yeniden kur
+    setTimeout(rain, 1500);
+  }
+
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(load).then(init);
+})();
+</script>
+</body>
+</html>
